@@ -991,6 +991,7 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 .merch-featured-special .merch-featured-grid{position:relative;padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:0 22px 60px rgba(17,24,32,.07)}
 .merch-featured-special .merch-featured-grid::before{content:"";position:absolute;top:0;left:32px;right:32px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--accent),rgba(181,138,73,.18))}
 .merch-gallery{display:grid;gap:14px}
+@media(min-width:901px){.merch-featured-special .merch-gallery{position:sticky;top:100px;align-self:start}}
 .merch-model-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .merch-model{min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.3}
 .merch-model[aria-pressed="true"]{border-color:var(--accent-dark);background:#f3ead8;color:var(--accent-dark)}
@@ -1048,27 +1049,37 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 @media(max-width:620px){.merch-featured-special .merch-featured-grid{padding:16px;gap:22px}.merch-featured-special .merch-featured-grid::before{left:16px;right:16px}.merch-edition-badge{letter-spacing:.1em;font-size:10px;padding:8px 12px}.merch-manifesto{padding:18px 16px}.merch-manifesto p:last-child{font-size:18px}.merch-featured-lead{font-size:16px}.merch-specs li{padding:12px 12px 12px 36px}.merch-model{font-size:12px;padding:9px 8px}.merch-thumbs{gap:6px}.merch-thumb{padding:4px;border-radius:12px;gap:4px}.merch-price{margin-bottom:18px}.merch-price span{font-size:13px}}
 @media(min-width:901px) and (max-width:1100px){.merch-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* STRIJDER pre-save / limited edition wachtlijst */
-.presave-box{margin-top:22px;padding:22px;background:var(--bg);border:1px solid var(--line);border-radius:18px;position:relative}
-.presave-box .presave-heading{margin:0 0 10px;font-family:"Playfair Display",serif;font-size:26px;line-height:1.2;color:var(--text)}
-.presave-box .presave-intro{margin:0 0 18px;font-size:15px;line-height:1.6;color:var(--muted)}
-.presave-form{position:relative}
-.presave-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.presave-field{display:grid;gap:6px;min-width:0}
-.presave-field label{font-size:13px;font-weight:800;color:var(--text)}
-.presave-field input,.presave-field select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit}
-.presave-field input::placeholder{color:#8a8176}
-.presave-field input:focus-visible,.presave-field select:focus-visible{outline:2px solid var(--accent-dark);outline-offset:3px}
-.presave-honeypot{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
-.presave-submit{width:100%;margin-top:16px;border:0;cursor:pointer;font:inherit}
-.presave-submit:disabled{opacity:.72;cursor:wait}
-.presave-box .presave-privacy{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
-.presave-privacy a,.presave-status a,.presave-noscript a{text-decoration:underline;text-underline-offset:3px}
-.presave-box .presave-privacy a{font-weight:700;color:var(--accent-dark)}
-.presave-box .presave-status{margin:14px 0 0;padding:14px 16px;border-radius:12px;font-size:14px;font-weight:600;line-height:1.55}
-.presave-status[hidden],.presave-fields[hidden],.presave-submit[hidden],.presave-privacy[hidden]{display:none}
-.presave-box .presave-status.is-success{background:#eef6ea;border:1px solid #b7d3b0;color:#1d3b22}
-.presave-box .presave-status.is-error{background:#f8ecec;border:1px solid #e0b4b4;color:#6b2424}
-.presave-box .presave-status a{font-weight:800;color:inherit}
-.presave-box .presave-noscript{margin:14px 0 0}
-@media(max-width:620px){.presave-box{padding:18px 16px;border-radius:16px}.presave-heading{font-size:23px}.presave-fields{grid-template-columns:1fr}}
+/* STRIJDER iDEAL-bestelling */
+#strijder-shirt{scroll-margin-top:100px}
+.order-box{margin-top:22px;padding:22px;background:var(--bg);border:1px solid var(--line);border-radius:18px;position:relative}
+.order-box .order-heading{margin:0 0 10px;font-family:"Playfair Display",serif;font-size:26px;line-height:1.2;color:var(--text)}
+.order-box .order-intro{margin:0 0 18px;font-size:15px;line-height:1.6;color:var(--muted)}
+.order-form{position:relative}
+.order-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.order-field{display:grid;gap:6px;min-width:0}
+.order-field-span{grid-column:1/-1}
+.order-field label{font-size:13px;font-weight:800;color:var(--text)}
+.order-field input,.order-field select,.order-field textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit}
+.order-field textarea{min-height:96px;resize:vertical}
+.order-field input::placeholder,.order-field textarea::placeholder{color:#8a8176}
+.order-field input:focus-visible,.order-field select:focus-visible,.order-field textarea:focus-visible{outline:2px solid var(--accent-dark);outline-offset:3px}
+.order-summary{margin:18px 0 0;padding:16px 18px;background:var(--dark);color:#f7f3ea;border-radius:14px;border-left:4px solid var(--accent)}
+.order-summary p{display:flex;justify-content:space-between;gap:16px;margin:0 0 8px;font-size:14px;line-height:1.45;color:#d5cfc4}
+.order-summary p:last-child{margin:0}
+.order-summary strong{color:#f7f3ea;font-weight:800}
+.order-summary-total{padding-top:10px;margin-top:4px!important;border-top:1px solid rgba(181,138,73,.35);font-size:16px!important}
+.order-summary-total span,.order-summary-total strong{color:#ead2ab;font-family:"Playfair Display",serif;font-size:22px;font-weight:700}
+.order-submit{width:100%;margin-top:16px;border:0;cursor:pointer;font:inherit;white-space:normal;line-height:1.3;padding:12px 18px;text-align:center}
+.order-submit:disabled{opacity:.72;cursor:wait}
+.order-box .order-trust,.order-box .order-privacy{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.order-privacy a,.order-status a,.order-noscript a,.order-return-status a{text-decoration:underline;text-underline-offset:3px}
+.order-box .order-privacy a{font-weight:700;color:var(--accent-dark)}
+.order-box .order-status,.order-box .order-return-status{margin:14px 0 0;padding:14px 16px;border-radius:12px;font-size:14px;font-weight:600;line-height:1.55}
+.order-box .order-return-status{margin:0 0 16px}
+.order-status[hidden],.order-return-status[hidden]{display:none}
+.order-box .order-status.is-success,.order-box .order-return-status.is-success{background:#eef6ea;border:1px solid #b7d3b0;color:#1d3b22}
+.order-box .order-status.is-error,.order-box .order-return-status.is-error{background:#f8ecec;border:1px solid #e0b4b4;color:#6b2424}
+.order-box .order-return-status.is-info{background:#f3ead8;border:1px solid rgba(181,138,73,.45);color:#5c4318}
+.order-box .order-status a,.order-box .order-return-status a{font-weight:800;color:inherit}
+.order-box .order-noscript{margin:14px 0 0}
+@media(max-width:620px){.order-box{padding:18px 16px;border-radius:16px}.order-heading{font-size:23px}.order-fields{grid-template-columns:1fr}.order-summary-total span,.order-summary-total strong{font-size:20px}.order-submit{font-size:15px;padding:12px 14px}}
