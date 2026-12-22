@@ -91,10 +91,12 @@ a {
 
 .main-nav {
   display: flex;
-  gap: 28px;
+  gap: 16px;
   align-items: center;
   font-size: 14px;
   font-weight: 600;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .nav-cta {
@@ -946,7 +948,7 @@ footer {
 @media(max-width:620px){.blog-quote{font-size:21px;margin:36px 0}.blog-cta{padding:24px}}
 
 /* Booking guidance and accessible disclosure controls. */
-.seo-guidance>div+div{margin-top:36px}.booking-faq details{border-bottom:1px solid var(--line);padding:20px 0}.booking-faq summary{font-weight:800;cursor:pointer;line-height:1.5}.booking-faq p{margin:14px 0 0}.related-services{margin-top:32px}.related-services a,.privacy-link a{text-decoration:underline;text-underline-offset:3px}.privacy-link{padding:0 0 20px}.contact-card a{overflow-wrap:anywhere}.seo-guidance h2{font-size:clamp(28px,4vw,42px)}.booking-faq summary:focus-visible{outline:2px solid var(--accent-dark);outline-offset:6px}
+.seo-guidance>div+div{margin-top:36px}.booking-faq details{border-bottom:1px solid var(--line);padding:20px 0}.booking-faq summary{font-weight:800;cursor:pointer;line-height:1.5}.booking-faq p{margin:14px 0 0}.related-services{margin-top:32px}.related-services a,.privacy-link a{text-decoration:underline;text-underline-offset:3px}.privacy-link{padding:0 0 20px;display:flex;flex-wrap:wrap;gap:8px 16px}.contact-card a{overflow-wrap:anywhere}.seo-guidance h2{font-size:clamp(28px,4vw,42px)}.booking-faq summary:focus-visible{outline:2px solid var(--accent-dark);outline-offset:6px}
 
 .mobile-nav{display:none}
 @media(max-width:900px){.mobile-nav{display:block}.mobile-nav summary{cursor:pointer;border:1px solid var(--line);border-radius:24px;padding:8px 16px;font-weight:700}.mobile-nav nav{position:absolute;top:100%;right:20px;width:min(300px,calc(100vw - 40px));padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0002;display:grid;gap:4px}.mobile-nav nav a{padding:9px 14px}.mobile-nav nav a:hover{background:var(--surface)}.mobile-nav summary:focus-visible{outline:2px solid var(--accent-dark);outline-offset:3px}}
@@ -979,5 +981,24 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 .main-nav a.nav-beatwarrior,.mobile-nav a.nav-beatwarrior{border:1px solid #a40b2b;border-radius:999px;padding:9px 13px;color:#97102c;background:#fae9ed;font-weight:800;white-space:nowrap}
 .main-nav a.nav-beatwarrior:hover,.mobile-nav a.nav-beatwarrior:hover{color:#fff;background:#a40b2b}
 .main-nav a.nav-beatwarrior:focus-visible,.mobile-nav a.nav-beatwarrior:focus-visible{outline:3px solid #97102c;outline-offset:4px}
-@media(max-width:1250px){.main-nav{gap:16px}}
-@media(max-width:1120px){.main-nav{display:none}.mobile-nav{display:block}.mobile-nav nav{position:absolute;top:100%;right:20px;width:min(300px,calc(100vw - 40px));padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0002;display:grid;gap:4px}.mobile-nav summary{cursor:pointer;border:1px solid var(--line);border-radius:24px;padding:8px 16px;font-weight:700}.mobile-nav nav a{padding:9px 14px}.mobile-nav nav a:hover{background:var(--surface)}}
+@media(max-width:1380px){.main-nav{gap:11px;font-size:13px}.nav-wrap{gap:16px}.brand-logo{width:188px}.nav-cta{padding:9px 13px}.main-nav a.nav-beatwarrior{padding:8px 11px}}
+@media(max-width:1240px){.main-nav{display:none}.mobile-nav{display:block}.mobile-nav nav{position:absolute;top:100%;right:20px;width:min(300px,calc(100vw - 40px));padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0002;display:grid;gap:4px}.mobile-nav summary{cursor:pointer;border:1px solid var(--line);border-radius:24px;padding:8px 16px;font-weight:700}.mobile-nav nav a{padding:9px 14px}.mobile-nav nav a:hover{background:var(--surface)}}
+
+/* Merchandise: STRIJDER-release, fanshop en MC-teaser. */
+#strijder,#fanshop{scroll-margin-top:100px}
+.merch-featured-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.merch-featured-photo{margin:0;background:#2b2b2b;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.merch-featured-photo img{display:block;width:100%;height:auto}
+.merch-status{display:inline-flex;align-items:center;margin:0 0 16px;padding:8px 13px;border-radius:999px;border:1px solid var(--accent);background:#f3ead8;color:var(--accent-dark);font-size:13px;font-weight:800;letter-spacing:.04em}
+.merch-featured-copy h2{margin-bottom:18px}
+.merch-shop-intro,.merch-shop-fallback{max-width:760px}
+.merch-shop-fallback a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.spreadshop-wrap{margin-top:28px;padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--bg);font-family:"Manrope",sans-serif;color:var(--text)}
+#shop{min-height:640px;font-family:"Manrope",sans-serif;color:var(--text);background:transparent}
+#shop,#shop *{font-family:"Manrope",sans-serif}
+#shop h1,#shop h2,#shop h3,#shop h4{font-family:"Playfair Display",serif;font-size:clamp(22px,2.4vw,34px);line-height:1.2;margin:0 0 12px;color:var(--text)}
+#shop p{color:var(--muted);font-size:16px}
+#shop a{color:var(--accent-dark)}
+.mc-merch-teaser .merch-teaser-photo{margin:0;background:#2b2b2b;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.mc-merch-teaser .merch-teaser-photo img{display:block;width:100%;height:auto}
+@media(max-width:900px){.merch-featured-grid{grid-template-columns:1fr;gap:28px}#shop{min-height:520px}.spreadshop-wrap{padding:12px}}
