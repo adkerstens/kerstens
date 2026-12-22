@@ -991,11 +991,17 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 .merch-featured-special .merch-featured-grid{position:relative;padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:0 22px 60px rgba(17,24,32,.07)}
 .merch-featured-special .merch-featured-grid::before{content:"";position:absolute;top:0;left:32px;right:32px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--accent),rgba(181,138,73,.18))}
 .merch-gallery{display:grid;gap:14px}
+.merch-model-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.merch-model{min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.3}
+.merch-model[aria-pressed="true"]{border-color:var(--accent-dark);background:#f3ead8;color:var(--accent-dark)}
+.merch-model:focus-visible{outline:2px solid var(--accent-dark);outline-offset:3px}
 .merch-featured-photo{margin:0;background:#1c1c1c;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
 .merch-featured-photo img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;background:#1c1c1c}
-.merch-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.merch-thumb{display:grid;gap:8px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:center}
-.merch-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#1c1c1c}
+.merch-thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.merch-thumbs[hidden]{display:none}
+.merch-thumb{display:grid;gap:6px;min-width:0;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font:inherit;font-size:clamp(9px,2.4vw,12px);font-weight:700;cursor:pointer;text-align:center}
+.merch-thumb span{display:block;line-height:1.2}
+.merch-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#1c1c1c}
 .merch-thumb[aria-pressed="true"]{border-color:var(--accent-dark);box-shadow:0 0 0 1px var(--accent-dark)}
 .merch-thumb:focus-visible{outline:2px solid var(--accent-dark);outline-offset:3px}
 .merch-noscript-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -1005,7 +1011,10 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 .merch-edition-badge{display:inline-flex;align-items:center;max-width:100%;margin:0 0 18px;padding:9px 14px;border-radius:999px;border:1px solid rgba(181,138,73,.55);background:var(--dark);color:#ead2ab;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.35}
 .merch-featured-copy h2{margin-bottom:16px;font-size:clamp(34px,4vw,52px)}
 .merch-featured-copy h2::after{content:"";display:block;width:56px;height:3px;margin-top:16px;background:var(--accent);border-radius:999px}
-.merch-featured-lead{margin:0 0 20px;font-size:18px;line-height:1.55;font-weight:600;color:var(--text)!important}
+.merch-featured-lead{margin:0 0 14px;font-size:18px;line-height:1.55;font-weight:600;color:var(--text)!important}
+.merch-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:0 0 22px}
+.merch-price strong{font-family:"Playfair Display",serif;font-size:clamp(28px,3vw,36px);line-height:1;color:var(--dark);font-weight:700}
+.merch-price span{color:var(--muted);font-size:14px;font-weight:600;line-height:1.4}
 .merch-manifesto{margin:0 0 22px;padding:22px 24px;background:var(--dark);color:#f7f3ea;border-radius:18px;border-left:4px solid var(--accent)}
 .merch-manifesto p{margin:0 0 14px;color:#d5cfc4!important;font-size:15px;line-height:1.7}
 .merch-manifesto p:last-child{margin:0;color:#ead2ab!important;font-family:"Playfair Display",serif;font-size:20px;line-height:1.4}
@@ -1036,7 +1045,7 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 .mc-merch-teaser .merch-teaser-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mc-merch-teaser .merch-teaser-pair img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#1c1c1c}
 @media(max-width:900px){.merch-featured-grid,.merch-product-grid{grid-template-columns:1fr;gap:28px}.merch-featured-photo img{max-height:none}.merch-noscript-gallery,.mc-merch-teaser .merch-teaser-pair{grid-template-columns:1fr 1fr}.merch-featured-special{padding-top:48px;padding-bottom:48px}.merch-featured-special .merch-featured-grid{padding:22px;border-radius:22px}.merch-featured-special .merch-featured-grid::before{left:22px;right:22px}}
-@media(max-width:620px){.merch-featured-special .merch-featured-grid{padding:16px;gap:22px}.merch-featured-special .merch-featured-grid::before{left:16px;right:16px}.merch-edition-badge{letter-spacing:.1em;font-size:10px;padding:8px 12px}.merch-manifesto{padding:18px 16px}.merch-manifesto p:last-child{font-size:18px}.merch-featured-lead{font-size:16px}.merch-specs li{padding:12px 12px 12px 36px}}
+@media(max-width:620px){.merch-featured-special .merch-featured-grid{padding:16px;gap:22px}.merch-featured-special .merch-featured-grid::before{left:16px;right:16px}.merch-edition-badge{letter-spacing:.1em;font-size:10px;padding:8px 12px}.merch-manifesto{padding:18px 16px}.merch-manifesto p:last-child{font-size:18px}.merch-featured-lead{font-size:16px}.merch-specs li{padding:12px 12px 12px 36px}.merch-model{font-size:12px;padding:9px 8px}.merch-thumbs{gap:6px}.merch-thumb{padding:4px;border-radius:12px;gap:4px}.merch-price{margin-bottom:18px}.merch-price span{font-size:13px}}
 @media(min-width:901px) and (max-width:1100px){.merch-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* STRIJDER pre-save / limited edition wachtlijst */
@@ -1046,7 +1055,6 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 .presave-form{position:relative}
 .presave-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .presave-field{display:grid;gap:6px;min-width:0}
-.presave-field-size{grid-column:1 / -1}
 .presave-field label{font-size:13px;font-weight:800;color:var(--text)}
 .presave-field input,.presave-field select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit}
 .presave-field input::placeholder{color:#8a8176}
