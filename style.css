@@ -1105,3 +1105,17 @@ html[data-merch-view="fanshop"] #fanshop{display:block!important}
 .order-box .order-status a,.order-box .order-return-status a{font-weight:800;color:inherit}
 .order-box .order-noscript{margin:14px 0 0}
 @media(max-width:620px){.order-box{padding:18px 16px;border-radius:16px}.order-heading{font-size:23px}.order-fields{grid-template-columns:1fr}.order-summary-total span,.order-summary-total strong{font-size:20px}.order-submit{font-size:15px;padding:12px 14px}}
+
+/* Footer address and sticky mobile CTA */
+.footer-address{padding:0 0 18px;font-size:13px;line-height:1.5;color:#c5b49a}
+.contact-address{margin:18px 0 0;font-size:15px;line-height:1.55;color:#d5cfc4}
+.contact-address strong{display:block;margin-bottom:4px;color:#fff;font-size:15px}
+.mobile-cta{display:none}
+@media(max-width:760px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .mobile-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(17,24,32,.96);border-top:1px solid rgba(181,138,73,.45);box-shadow:0 -10px 28px rgba(0,0,0,.22);backdrop-filter:blur(12px)}
+  .mobile-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px;border-radius:999px;font-size:14px;font-weight:800;line-height:1.2;text-align:center;text-decoration:none}
+  .mobile-cta-primary{background:#b58a49;color:#111820}
+  .mobile-cta-secondary{background:transparent;color:#f7f3ea;border:1px solid rgba(181,138,73,.7)}
+  .mobile-cta a:focus-visible{outline:3px solid #ead2ab;outline-offset:2px}
+}
