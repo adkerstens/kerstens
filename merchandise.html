@@ -94,7 +94,44 @@
 <li>Subtiel STRIJDER-embleem op de linkerborst en mouw</li>
 <li>WARRIOR-logo op de rug</li>
 </ul>
-<div class="hero-actions"><a class="button primary" href="mailto:info@kerstensmediaenpresentatie.nl?subject=Interesse%20STRIJDER%20Special%20Edition%20T-shirt">Houd mij op de hoogte</a></div>
+<div class="presave-box" id="presave">
+<h3 class="presave-heading">Pre-save · Limited Edition</h3>
+<p class="presave-intro">De eerste oplage is beperkt en de definitieve verkoopprijs volgt binnenkort. Pre-save vrijblijvend met je naam, e-mailadres en gewenste maat: zodra de definitieve verkoopprijs bekend is en de eerste oplage klaarstaat, krijg je als eerste bericht.</p>
+<form class="presave-form" id="presave-form">
+<div class="presave-fields">
+<div class="presave-field">
+<label for="presave-name">Naam</label>
+<input id="presave-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Je naam">
+</div>
+<div class="presave-field">
+<label for="presave-email">E-mailadres</label>
+<input id="presave-email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="jij@voorbeeld.nl">
+</div>
+<div class="presave-field presave-field-size">
+<label for="presave-size">Gewenste maat</label>
+<select id="presave-size" name="size" required>
+<option value="" selected disabled>Kies je maat</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+<option value="XXL">XXL</option>
+<option value="3XL">3XL</option>
+</select>
+</div>
+<div class="presave-honeypot" aria-hidden="true">
+<label for="presave-website">Website</label>
+<input id="presave-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+</div>
+</div>
+<button class="button primary presave-submit" type="submit">Pre-save mijn STRIJDER-shirt</button>
+<p class="presave-privacy">Alleen voor een seintje bij de start van de eerste oplage. Zie onze <a href="/privacy.html">privacyverklaring</a>.</p>
+<p class="presave-status" id="presave-status" hidden></p>
+</form>
+<noscript>
+<p class="presave-noscript"><a class="button primary" href="mailto:info@kerstensmediaenpresentatie.nl?subject=Pre-save%20STRIJDER%20Special%20Edition%20T-shirt">Mail voor de pre-save</a></p>
+</noscript>
+</div>
 </div>
 </div></section>
 
@@ -468,6 +505,85 @@
         other.setAttribute('aria-pressed',other===button?'true':'false');
       });
       apply();
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('presave-form');
+  if(!form)return;
+  var status=document.getElementById('presave-status');
+  var button=form.querySelector('.presave-submit');
+  var fields=form.querySelector('.presave-fields');
+  var privacy=form.querySelector('.presave-privacy');
+  var defaultLabel='Pre-save mijn STRIJDER-shirt';
+  var endpoint='https://strijder-presave.ja-nieuw-projectje-ik-wil-dat.workers.dev/api/presave';
+  var fallbackMail='mailto:info@kerstensmediaenpresentatie.nl?subject=Pre-save%20STRIJDER%20Special%20Edition%20T-shirt';
+  function clearStatus(){
+    status.hidden=true;
+    status.textContent='';
+    status.className='presave-status';
+    status.removeAttribute('role');
+    status.removeAttribute('aria-live');
+  }
+  function showError(message){
+    status.hidden=false;
+    status.className='presave-status is-error';
+    status.setAttribute('role','alert');
+    status.removeAttribute('aria-live');
+    status.textContent='';
+    status.append(document.createTextNode(message+' '));
+    var link=document.createElement('a');
+    link.href=fallbackMail;
+    link.textContent='Mail info@kerstensmediaenpresentatie.nl';
+    status.append(link,document.createTextNode('.'));
+  }
+  function showSuccess(message){
+    status.hidden=false;
+    status.className='presave-status is-success';
+    status.setAttribute('role','status');
+    status.setAttribute('aria-live','polite');
+    status.textContent=message;
+    if(fields)fields.hidden=true;
+    if(button)button.hidden=true;
+    if(privacy)privacy.hidden=true;
+    form.reset();
+  }
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    clearStatus();
+    if(!form.reportValidity())return;
+    var name=(form.elements.name.value||'').trim();
+    var email=(form.elements.email.value||'').trim();
+    var size=form.elements.size.value;
+    var website=form.elements.website.value||'';
+    button.disabled=true;
+    button.textContent='Bezig met aanmelden…';
+    fetch(endpoint,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:name,email:email,size:size,website:website,source:'merchandise.html'})
+    }).then(function(response){
+      return response.json().then(function(data){
+        return {response:response,data:data};
+      }).catch(function(){
+        return {response:response,data:null};
+      });
+    }).then(function(result){
+      var data=result.data||{};
+      if(data.ok===true&&typeof data.message==='string'&&data.message){
+        showSuccess(data.message);
+        return;
+      }
+      button.disabled=false;
+      button.textContent=defaultLabel;
+      var detail=typeof data.error==='string'&&data.error.trim()?data.error.trim().replace(/\.$/,''):'Aanmelden is niet gelukt. Probeer het later opnieuw';
+      showError(detail+'. Lukt het niet,');
+    }).catch(function(){
+      button.disabled=false;
+      button.textContent=defaultLabel;
+      showError('Aanmelden is niet gelukt. Controleer je verbinding en probeer het opnieuw, of');
     });
   });
 })();
