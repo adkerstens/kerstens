@@ -991,6 +991,7 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 .merch-featured-special .merch-featured-grid{position:relative;padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:0 22px 60px rgba(17,24,32,.07)}
 .merch-featured-special .merch-featured-grid::before{content:"";position:absolute;top:0;left:32px;right:32px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--accent),rgba(181,138,73,.18))}
 .merch-gallery{display:grid;gap:14px}
+@media(min-width:901px){.merch-featured-special .merch-gallery{position:sticky;top:100px;align-self:start}}
 .merch-model-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .merch-model{min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.3}
 .merch-model[aria-pressed="true"]{border-color:var(--accent-dark);background:#f3ead8;color:var(--accent-dark)}
@@ -1068,7 +1069,7 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 .order-summary strong{color:#f7f3ea;font-weight:800}
 .order-summary-total{padding-top:10px;margin-top:4px!important;border-top:1px solid rgba(181,138,73,.35);font-size:16px!important}
 .order-summary-total span,.order-summary-total strong{color:#ead2ab;font-family:"Playfair Display",serif;font-size:22px;font-weight:700}
-.order-submit{width:100%;margin-top:16px;border:0;cursor:pointer;font:inherit}
+.order-submit{width:100%;margin-top:16px;border:0;cursor:pointer;font:inherit;white-space:normal;line-height:1.3;padding:12px 18px;text-align:center}
 .order-submit:disabled{opacity:.72;cursor:wait}
 .order-box .order-trust,.order-box .order-privacy{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
 .order-privacy a,.order-status a,.order-noscript a,.order-return-status a{text-decoration:underline;text-underline-offset:3px}
@@ -1081,4 +1082,4 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 .order-box .order-return-status.is-info{background:#f3ead8;border:1px solid rgba(181,138,73,.45);color:#5c4318}
 .order-box .order-status a,.order-box .order-return-status a{font-weight:800;color:inherit}
 .order-box .order-noscript{margin:14px 0 0}
-@media(max-width:620px){.order-box{padding:18px 16px;border-radius:16px}.order-heading{font-size:23px}.order-fields{grid-template-columns:1fr}.order-summary-total span,.order-summary-total strong{font-size:20px}}
+@media(max-width:620px){.order-box{padding:18px 16px;border-radius:16px}.order-heading{font-size:23px}.order-fields{grid-template-columns:1fr}.order-summary-total span,.order-summary-total strong{font-size:20px}.order-submit{font-size:15px;padding:12px 14px}}
