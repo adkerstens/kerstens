@@ -984,9 +984,32 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 @media(max-width:1380px){.main-nav{gap:11px;font-size:13px}.nav-wrap{gap:16px}.brand-logo{width:188px}.nav-cta{padding:9px 13px}.main-nav a.nav-beatwarrior{padding:8px 11px}}
 @media(max-width:1240px){.main-nav{display:none}.mobile-nav{display:block}.mobile-nav nav{position:absolute;top:100%;right:20px;width:min(300px,calc(100vw - 40px));padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0002;display:grid;gap:4px}.mobile-nav summary{cursor:pointer;border:1px solid var(--line);border-radius:24px;padding:8px 16px;font-weight:700}.mobile-nav nav a{padding:9px 14px}.mobile-nav nav a:hover{background:var(--surface)}}
 
-/* Merchandise: STRIJDER Special Edition, fanshop en MC-teaser. */
-#strijder,#fanshop{scroll-margin-top:100px}
-.merch-featured-special{padding-top:72px;padding-bottom:72px}
+/* Merchandise: Limited Edition STRIJDER T-shirt, Warrior Fanshop en MC-teaser. */
+#strijder,#fanshop,#merch-keuze,#strijder-shirt{scroll-margin-top:100px}
+.page-hero.merch-hero{padding:48px 0 28px}
+.page-hero.merch-hero h1{font-size:clamp(34px,5vw,56px)}
+.page-hero.merch-hero p{font-size:18px}
+.merch-switch{padding:8px 0 22px;background:var(--bg)}
+.merch-switch-kicker{margin:0 0 12px;color:var(--accent-dark);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.merch-switch-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.merch-switch-btn{display:grid;gap:6px;align-content:center;min-height:92px;padding:16px 18px;border:2px solid var(--dark);border-radius:18px;background:var(--surface);color:var(--dark);font:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(17,24,32,.06)}
+.merch-switch-title{display:block;font-size:clamp(16px,2.2vw,22px);font-weight:800;line-height:1.2}
+.merch-switch-sub{display:block;color:var(--muted);font-size:13px;font-weight:700;line-height:1.35}
+.merch-switch-btn[aria-selected="true"]{background:var(--dark);border-color:var(--dark);color:#fff;box-shadow:0 14px 30px rgba(17,24,32,.18)}
+.merch-switch-btn[aria-selected="true"] .merch-switch-sub{color:#ead2ab}
+.merch-switch-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.merch-panel[hidden],
+html[data-merch-view="strijder"] #fanshop,
+html[data-merch-view="fanshop"] #strijder{display:none!important}
+html[data-merch-view="fanshop"] #fanshop{display:block!important}
+.merch-featured-special{padding-top:36px;padding-bottom:48px}
+.merch-shop-notice{max-width:760px;margin:0 0 18px;padding:18px 20px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px}
+.merch-shop-notice-kicker{margin:0 0 8px;color:var(--accent-dark);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.merch-shop-notice p:last-child{margin:0;color:var(--text);font-size:16px;line-height:1.6}
+.merch-crosslink{margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.merch-crosslink a{color:var(--accent-dark);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.merch-crosslink a:focus-visible{outline:2px solid var(--accent-dark);outline-offset:3px}
+#fanshop.merch-panel{padding-top:36px}
 .merch-featured-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
 .merch-featured-special .merch-featured-grid{position:relative;padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:0 22px 60px rgba(17,24,32,.07)}
 .merch-featured-special .merch-featured-grid::before{content:"";position:absolute;top:0;left:32px;right:32px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--accent),rgba(181,138,73,.18))}
@@ -1045,12 +1068,11 @@ footer{flex-wrap:wrap}footer a,.prose a,.narrow a{text-underline-offset:3px}foot
 .mc-merch-teaser .merch-teaser-photo{margin:0}
 .mc-merch-teaser .merch-teaser-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mc-merch-teaser .merch-teaser-pair img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#1c1c1c}
-@media(max-width:900px){.merch-featured-grid,.merch-product-grid{grid-template-columns:1fr;gap:28px}.merch-featured-photo img{max-height:none}.merch-noscript-gallery,.mc-merch-teaser .merch-teaser-pair{grid-template-columns:1fr 1fr}.merch-featured-special{padding-top:48px;padding-bottom:48px}.merch-featured-special .merch-featured-grid{padding:22px;border-radius:22px}.merch-featured-special .merch-featured-grid::before{left:22px;right:22px}}
-@media(max-width:620px){.merch-featured-special .merch-featured-grid{padding:16px;gap:22px}.merch-featured-special .merch-featured-grid::before{left:16px;right:16px}.merch-edition-badge{letter-spacing:.1em;font-size:10px;padding:8px 12px}.merch-manifesto{padding:18px 16px}.merch-manifesto p:last-child{font-size:18px}.merch-featured-lead{font-size:16px}.merch-specs li{padding:12px 12px 12px 36px}.merch-model{font-size:12px;padding:9px 8px}.merch-thumbs{gap:6px}.merch-thumb{padding:4px;border-radius:12px;gap:4px}.merch-price{margin-bottom:18px}.merch-price span{font-size:13px}}
+@media(max-width:900px){.merch-featured-grid,.merch-product-grid{grid-template-columns:1fr;gap:28px}.merch-featured-photo img{max-height:none}.merch-noscript-gallery,.mc-merch-teaser .merch-teaser-pair{grid-template-columns:1fr 1fr}.merch-featured-special{padding-top:28px;padding-bottom:40px}.merch-featured-special .merch-featured-grid{padding:22px;border-radius:22px}.merch-featured-special .merch-featured-grid::before{left:22px;right:22px}.merch-switch-buttons{grid-template-columns:1fr}.merch-switch-btn{min-height:78px}}
+@media(max-width:620px){.page-hero.merch-hero{padding:32px 0 20px}.merch-switch{padding-bottom:16px}.merch-switch-btn{padding:14px 16px;border-radius:16px}.merch-shop-notice{padding:16px}.merch-featured-special .merch-featured-grid{padding:16px;gap:22px}.merch-featured-special .merch-featured-grid::before{left:16px;right:16px}.merch-edition-badge{letter-spacing:.1em;font-size:10px;padding:8px 12px}.merch-manifesto{padding:18px 16px}.merch-manifesto p:last-child{font-size:18px}.merch-featured-lead{font-size:16px}.merch-specs li{padding:12px 12px 12px 36px}.merch-model{font-size:12px;padding:9px 8px}.merch-thumbs{gap:6px}.merch-thumb{padding:4px;border-radius:12px;gap:4px}.merch-price{margin-bottom:18px}.merch-price span{font-size:13px}}
 @media(min-width:901px) and (max-width:1100px){.merch-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* STRIJDER iDEAL-bestelling */
-#strijder-shirt{scroll-margin-top:100px}
 .order-box{margin-top:22px;padding:22px;background:var(--bg);border:1px solid var(--line);border-radius:18px;position:relative}
 .order-box .order-heading{margin:0 0 10px;font-family:"Playfair Display",serif;font-size:26px;line-height:1.2;color:var(--text)}
 .order-box .order-intro{margin:0 0 18px;font-size:15px;line-height:1.6;color:var(--muted)}
